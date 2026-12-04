@@ -1,0 +1,40 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ThaKladd/betweenarguments-mcp",
+  "title": "BetweenArguments",
+  "description": "Check an argument's reasoning: strength rating, likely fallacies, tone and deep reviews.",
+  "websiteUrl": "https://betweenarguments.com/apps",
+  "repository": {
+    "url": "https://github.com/ThaKladd/betweenarguments-mcp",
+    "source": "github",
+    "id": "1483963990"
+  },
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "betweenarguments-mcp",
+      "version": "0.1.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "BA_TOKEN",
+          "description": "Optional. An API token (ba_...) or plugin token (bap_...). Without it, checks run as a guest or with the account connected by `npx -y betweenarguments-mcp connect`.",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "BA_BASE_URL",
+          "description": "Optional. The BetweenArguments address; defaults to https://betweenarguments.com.",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "https://betweenarguments.com"
+        }
+      ]
+    }
+  ]
+}

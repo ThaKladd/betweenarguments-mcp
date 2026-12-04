@@ -1,6 +1,7 @@
 {
   "name": "betweenarguments-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
+  "mcpName": "io.github.ThaKladd/betweenarguments-mcp",
   "description": "MCP server that lets AI assistants check the reasoning of a passage with BetweenArguments.com: strength rating, likely fallacies, tone.",
   "license": "MIT",
   "author": "BetweenArguments.com",

@@ -6,6 +6,7 @@ import { after, before, beforeEach, describe, it } from 'node:test';
 import { runCli } from '../src/cli.ts';
 import { credentialPath, readCredential, writeCredential } from '../src/credentials.ts';
 import { API_TOKEN, MEMBER_TOKEN, startStub, type Stub } from './stub-api.ts';
+import { VERSION } from '../src/version.ts';
 
 let stub: Stub;
 let dir: string;
@@ -110,7 +111,7 @@ describe('cli', () => {
   it('prints help and version, and rejects unknown commands', async () => {
     const t = io();
     assert.equal(await runCli(['--version'], t.io), 0);
-    assert.equal(t.out[0], '0.1.0');
+    assert.equal(t.out[0], VERSION);
     assert.equal(await runCli(['--help'], t.io), 0);
     assert.match(t.out.join('\n'), /BA_TOKEN/);
     assert.equal(await runCli(['frobnicate'], t.io), 2);

@@ -104,9 +104,12 @@ optionally `BA_TOKEN`), so it never reaches production by accident.
 
 ## 4. Releasing
 
-1. Change `version` in `package.json` and `src/version.ts` (a test keeps them equal), commit and tag (`v0.1.1`).
+1. Change `version` in `package.json`, `src/version.ts` and both places in `server.json` (a test keeps them all
+   equal), commit and tag (`v0.1.2`).
 2. `npm pack --dry-run` shows exactly which files go out: `dist/`, `README.md`, `LICENSE`, `package.json`.
 3. `npm publish`. It runs typecheck, lint and tests first (`prepublishOnly`).
+4. `mcp-publisher publish` updates the listing in the official MCP Registry from `server.json` (after
+   `mcp-publisher login github` as ThaKladd). The registry checks that the npm package's `mcpName` matches.
 
 Notes:
 
@@ -115,11 +118,9 @@ Notes:
 - **The first release went through review.** npm put a placeholder `0.0.0-stage` on the new name and held 0.1.0
   for review before a staged release. `npm stage list betweenarguments-mcp` shows staged versions; approving one
   (`npm stage approve <id>`) asks for two-factor.
-- **Official MCP Registry** (registry.modelcontextprotocol.io), once the package is on npm: add
-  `"mcpName": "io.github.<github-user>/betweenarguments"` (or a domain-based name proven with DNS) to
-  `package.json` and publish that version, then `mcp-publisher init`, `mcp-publisher login github` and
-  `mcp-publisher publish`. Declare `BA_TOKEN` (secret) and `BA_BASE_URL` as optional environment variables in
-  `server.json`.
+- **Official MCP Registry** (registry.modelcontextprotocol.io): listed as `io.github.ThaKladd/betweenarguments-mcp`
+  from 0.1.1. `mcp-publisher` is a single binary from the releases of github.com/modelcontextprotocol/registry;
+  `mcp-publisher validate` checks `server.json` without publishing.
 
 The package is free and MIT-licensed. Plans are sold on the BetweenArguments site only; the API decides what an
 account may do by its token.
