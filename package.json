@@ -1,0 +1,56 @@
+{
+  "name": "betweenarguments-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI assistants check the reasoning of a passage with BetweenArguments.com: strength rating, likely fallacies, tone.",
+  "license": "MIT",
+  "author": "BetweenArguments.com",
+  "homepage": "https://betweenarguments.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ThaKladd/betweenarguments-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ThaKladd/betweenarguments-mcp/issues"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "betweenarguments",
+    "fallacies",
+    "argument",
+    "reasoning"
+  ],
+  "type": "module",
+  "bin": {
+    "betweenarguments-mcp": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "test": "npm run build && node --test --test-reporter=spec \"test/**/*.test.ts\"",
+    "smoke": "node scripts/smoke.ts",
+    "start": "node dist/cli.js",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^24.19.4",
+    "eslint": "^10.16.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}
