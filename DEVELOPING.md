@@ -119,7 +119,8 @@ Notes:
   for review before a staged release. `npm stage list betweenarguments-mcp` shows staged versions; approving one
   (`npm stage approve <id>`) asks for two-factor.
 - **Official MCP Registry** (registry.modelcontextprotocol.io): listed as `io.github.ThaKladd/betweenarguments-mcp`
-  from 0.1.1. `mcp-publisher` is a single binary from the releases of github.com/modelcontextprotocol/registry;
+  from 0.1.1, published and active since 4 December 2026. The listing:
+  https://registry.modelcontextprotocol.io/v0/servers?search=io.github.ThaKladd/betweenarguments-mcp `mcp-publisher` is a single binary from the releases of github.com/modelcontextprotocol/registry;
   `mcp-publisher validate` checks `server.json` without publishing.
 
 The package is free and MIT-licensed. Plans are sold on the BetweenArguments site only; the API decides what an
